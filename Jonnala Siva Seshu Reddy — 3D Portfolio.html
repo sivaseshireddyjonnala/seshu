@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonnala Siva Seshu Reddy — 3D Portfolio</title>
+  <meta name="description"
+    content="Interactive 3D Portfolio of Jonnala Siva Seshu Reddy — Aspiring Software Developer | B.Tech Computer Science and Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Full-viewport Interactive 3D Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle radial vignette overlay for contrast -->
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Top Spatial HUD Navigation -->
+  <header class="hud-header">
+    <a href="#hero" class="brand" aria-label="Go to top">
+      <span class="brand-cube" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>SIVA SESHU</strong>
+        <small>B.TECH CSE '28</small>
+      </span>
+    </a>
+
+    <nav class="hud-nav" id="hud-nav" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-link active" data-section="hero">01. Core</a>
+      <a href="#objective" class="nav-link" data-section="objective">02. Objective</a>
+      <a href="#education" class="nav-link" data-section="education">03. Education</a>
+      <a href="#skills" class="nav-link" data-section="skills">04. Skills</a>
+      <a href="#interests" class="nav-link" data-section="interests">05. Interests</a>
+      <a href="#strengths" class="nav-link" data-section="strengths">06. Strengths</a>
+      <a href="#contact" class="nav-link" data-section="contact">07. Contact</a>
+    </nav>
+
+    <div class="hud-controls">
+      <div class="theme-switcher" role="group" aria-label="3D Scene Theme">
+        <button class="theme-btn active" data-theme-set="cyan" title="Cyber Cyan"
+          aria-label="Cyber Cyan theme"></button>
+        <button class="theme-btn" data-theme-set="emerald" title="Emerald Matrix"
+          aria-label="Emerald Matrix theme"></button>
+        <button class="theme-btn" data-theme-set="amber" title="Solar Amber" aria-label="Solar Amber theme"></button>
+      </div>
+      <button id="toggle-spin" class="hud-pill" type="button" aria-pressed="true" title="Toggle 3D auto-rotation">
+        <span class="status-dot"></span>
+        <span class="pill-label">3D Orbit: ON</span>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation"
+        aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-side Spatial Depth Indicator -->
+  <aside class="depth-rail" aria-label="Section progress">
+    <div class="depth-track">
+      <div class="depth-indicator" id="depth-indicator"></div>
+    </div>
+    <span class="depth-label" id="depth-label">SECTOR 01 / 07</span>
+  </aside>
+
+  <!-- Main Scrollable Spatial Content -->
+  <main class="spatial-main">
+    <!-- 01. HERO -->
+    <section id="hero" class="section hero-section" data-section="hero">
+      <div class="hero-grid">
+        <div class="hero-copy tilt-card" data-tilt-intensity="6">
+          <div class="badge-row">
+            <span class="mono-badge">ASPIRING SOFTWARE DEVELOPER</span>
+            <span class="mono-badge outline">DEVARAPALLI, ANDHRA PRADESH</span>
+          </div>
+          <h1 class="hero-title">
+            JONNALA SIVA<br />
+            <span class="accent-gradient">SESHU REDDY</span>
+          </h1>
+          <p class="hero-subtitle">
+            B.Tech — Computer Science and Engineering Student
+          </p>
+          <p class="hero-lead">
+            Building a strong foundation in <strong>Python</strong>, <strong>Java</strong>, and
+            <strong>Programming Fundamentals</strong> with a passion for software development and problem-solving.
+          </p>
+          <div class="hero-actions">
+            <a href="#skills" class="btn btn-primary">Explore 3D Skills</a>
+            <a href="#contact" class="btn btn-glass">Contact &amp; Declaration</a>
+          </div>
+          <div class="hero-meta">
+            <button type="button" class="meta-chip copy-trigger" data-copy="9032167818" title="Copy phone number">
+              <span class="chip-icon">☎</span>
+              <span>9032167818</span>
+            </button>
+            <button type="button" class="meta-chip copy-trigger" data-copy="sivaseshireddyjonnala@gmail.com"
+              title="Copy email address">
+              <span class="chip-icon">✉</span>
+              <span>sivaseshireddyjonnala@gmail.com</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Viewport Hint & Live Node Readout -->
+        <div class="hero-3d-hud">
+          <div class="hud-readout tilt-card" data-tilt-intensity="10">
+            <div class="readout-header">
+              <span class="pulse-dot"></span>
+              <span>INTERACTIVE 3D CORE</span>
+            </div>
+            <p class="readout-hint">Drag anywhere on the background to orbit the 3D geometry, or select a node below to
+              focus.</p>
+            <div class="node-pills" role="group" aria-label="Focus 3D Node">
+              <button type="button" class="node-pill active" data-focus-node="core">Core</button>
+              <button type="button" class="node-pill" data-focus-node="Python">Python</button>
+              <button type="button" class="node-pill" data-focus-node="Java">Java</button>
+              <button type="button" class="node-pill" data-focus-node="Fundamentals">Fundamentals</button>
+              <button type="button" class="node-pill" data-focus-node="Problem Solving">Problem Solving</button>
+            </div>
+            <div class="readout-stats">
+              <div>
+                <span class="stat-k">DEGREE</span>
+                <span class="stat-v">B.Tech CSE</span>
+              </div>
+              <div>
+                <span class="stat-k">GRADUATION</span>
+                <span class="stat-v">2028</span>
+              </div>
+              <div>
+                <span class="stat-k">CGPA</span>
+                <span class="stat-v">6.99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. CAREER OBJECTIVE -->
+    <section id="objective" class="section" data-section="objective">
+      <div class="section-header">
+        <span class="section-index">02 // CAREER OBJECTIVE</span>
+        <h2 class="section-title">Mission &amp; Direction</h2>
+      </div>
+
+      <div class="objective-card tilt-card" data-tilt-intensity="7">
+        <div class="card-glow"></div>
+        <div class="terminal-bar">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-title">career_objective.md</span>
+        </div>
+        <blockquote class="objective-quote">
+          “Motivated and enthusiastic Computer Science Engineering student seeking an entry-level Software Developer
+          position. Possess basic programming knowledge in Python and Java, with a strong interest in software
+          development, problem-solving, and learning new technologies. Eager to contribute technical skills and grow
+          professionally.”
+        </blockquote>
+        <div class="objective-tags">
+          <span>Entry-Level Software Developer</span>
+          <span>Python &amp; Java</span>
+          <span>Continuous Growth</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. EDUCATION -->
+    <section id="education" class="section" data-section="education">
+      <div class="section-header">
+        <span class="section-index">03 // EDUCATION</span>
+        <h2 class="section-title">Academic Foundation</h2>
+      </div>
+
+      <div class="edu-3d-stage">
+        <article class="edu-card tilt-card" data-tilt-intensity="8">
+          <div class="edu-badge-col">
+            <div class="cube-icon-3d" aria-hidden="true">
+              <div class="cube-face front">CSE</div>
+              <div class="cube-face back">2028</div>
+              <div class="cube-face right">B.Tech</div>
+              <div class="cube-face left">6.99</div>
+              <div class="cube-face top">DIET</div>
+              <div class="cube-face bottom">CS</div>
+            </div>
+          </div>
+          <div class="edu-details">
+            <span class="mono-badge">BACHELOR OF TECHNOLOGY (B.TECH)</span>
+            <h3>Computer Science and Engineering</h3>
+            <p class="edu-institution">Dhanekula Institute of Engineering and Technology</p>
+            <div class="edu-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Expected Graduation</span>
+                <strong class="metric-value">2028</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Current CGPA</span>
+                <strong class="metric-value accent">6.99</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Location</span>
+                <strong class="metric-value">Andhra Pradesh</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. TECHNICAL SKILLS -->
+    <section id="skills" class="section" data-section="skills">
+      <div class="section-header">
+        <span class="section-index">04 // TECHNICAL SKILLS</span>
+        <h2 class="section-title">Core Capabilities Matrix</h2>
+        <p class="section-desc">Select any 3D skill card to inspect focus details and highlight its node in the 3D
+          space.</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skills-grid">
+          <button type="button" class="skill-card tilt-card active" data-skill="Python" data-tilt-intensity="12">
+            <div class="skill-top">
+              <span class="skill-code">PY // 01</span>
+              <span class="skill-orbit-badge">3D Node</span>
+            </div>
+            <h3>Python</h3>
+            <p>Basic programming knowledge in Python syntax, logic structures, and foundational scripting.</p>
+            <div class="skill-bar"><span style="--fill: 72%"></span></div>
+          </button>
+
+          <button type="button" class="skill-card tilt-card" data-skill="Java" data-tilt-intensity="12">
+            <div class="skill-top">
+              <span class="skill-code">JV // 02</span>
+              <span class="skill-orbit-badge">3D Node</span>
+            </div>
+            <h3>Java</h3>
+            <p>Basic programming knowledge in Java, structured code organization, and object-oriented concepts.</p>
+            <div class="skill-bar"><span style="--fill: 70%"></span></div>
+          </button>
+
+          <button type="button" class="skill-card tilt-card" data-skill="Fundamentals" data-tilt-intensity="12">
+            <div class="skill-top">
+              <span class="skill-code">PF // 03</span>
+              <span class="skill-orbit-badge">3D Node</span>
+            </div>
+            <h3>Programming Fundamentals</h3>
+            <p>Core understanding of control flow, variables, functions, and clean programming principles.</p>
+            <div class="skill-bar"><span style="--fill: 78%"></span></div>
+          </button>
+
+          <button type="button" class="skill-card tilt-card" data-skill="Problem Solving" data-tilt-intensity="12">
+            <div class="skill-top">
+              <span class="skill-code">PS // 04</span>
+              <span class="skill-orbit-badge">3D Node</span>
+            </div>
+            <h3>Basic Problem Solving</h3>
+            <p>Analytical mindset for breaking down software tasks into logical, step-by-step solutions.</p>
+            <div class="skill-bar"><span style="--fill: 74%"></span></div>
+          </button>
+        </div>
+
+        <aside class="skill-inspector tilt-card" data-tilt-intensity="6" aria-live="polite">
+          <span class="mono-badge">ACTIVE 3D NODE INSPECTOR</span>
+          <h3 id="inspector-title">Python</h3>
+          <p id="inspector-desc">
+            Basic programming knowledge in Python syntax, logic structures, and foundational scripting — ready to build
+            on in entry-level software development roles.
+          </p>
+          <div class="inspector-meta">
+            <div>
+              <span class="stat-k">CATEGORY</span>
+              <span class="stat-v" id="inspector-cat">Programming Language</span>
+            </div>
+            <div>
+              <span class="stat-k">APPLICATION</span>
+              <span class="stat-v" id="inspector-app">Software &amp; Logic</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05. CAREER INTERESTS -->
+    <section id="interests" class="section" data-section="interests">
+      <div class="section-header">
+        <span class="section-index">05 // CAREER INTERESTS</span>
+        <h2 class="section-title">Focus Vectors</h2>
+      </div>
+
+      <div class="interests-grid">
+        <article class="interest-card tilt-card" data-tilt-intensity="10">
+          <div class="interest-num">01</div>
+          <h3>Software Development</h3>
+          <p>Designing and building reliable software solutions from foundational requirements.</p>
+        </article>
+
+        <article class="interest-card tilt-card" data-tilt-intensity="10">
+          <div class="interest-num">02</div>
+          <h3>Application Development</h3>
+          <p>Creating structured applications that solve practical user and engineering needs.</p>
+        </article>
+
+        <article class="interest-card tilt-card" data-tilt-intensity="10">
+          <div class="interest-num">03</div>
+          <h3>Programming</h3>
+          <p>Writing clear, maintainable code and strengthening fluency in Python and Java.</p>
+        </article>
+
+        <article class="interest-card tilt-card" data-tilt-intensity="10">
+          <div class="interest-num">04</div>
+          <h3>Learning New Technologies</h3>
+          <p>Exploring emerging tools, frameworks, and modern engineering workflows.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. PERSONAL STRENGTHS -->
+    <section id="strengths" class="section" data-section="strengths">
+      <div class="section-header">
+        <span class="section-index">06 // PERSONAL STRENGTHS</span>
+        <h2 class="section-title">Core Traits</h2>
+      </div>
+
+      <div class="strengths-grid">
+        <div class="strength-pillar tilt-card" data-tilt-intensity="11">
+          <span class="pillar-icon">⚡</span>
+          <h3>Quick Learner</h3>
+          <p>Fast to grasp new concepts, tools, and technical workflows.</p>
+        </div>
+
+        <div class="strength-pillar tilt-card" data-tilt-intensity="11">
+          <span class="pillar-icon">✦</span>
+          <h3>Positive Attitude</h3>
+          <p>Constructive, resilient approach to challenges and feedback.</p>
+        </div>
+
+        <div class="strength-pillar tilt-card" data-tilt-intensity="11">
+          <span class="pillar-icon">◈</span>
+          <h3>Teamwork</h3>
+          <p>Collaborative mindset for working effectively with peers and mentors.</p>
+        </div>
+
+        <div class="strength-pillar tilt-card" data-tilt-intensity="11">
+          <span class="pillar-icon">❖</span>
+          <h3>Adaptability</h3>
+          <p>Flexible across changing tasks, requirements, and environments.</p>
+        </div>
+
+        <div class="strength-pillar tilt-card" data-tilt-intensity="11">
+          <span class="pillar-icon">▲</span>
+          <h3>Willingness to Learn</h3>
+          <p>Eager to deepen engineering knowledge and grow professionally.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CONTACT & 3D FLIP DECLARATION CARD -->
+    <section id="contact" class="section" data-section="contact">
+      <div class="section-header">
+        <span class="section-index">07 // CONTACT &amp; DECLARATION</span>
+        <h2 class="section-title">Connect &amp; Verify</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-panel tilt-card" data-tilt-intensity="6">
+          <h3>Direct Contact</h3>
+          <p class="contact-intro">
+            Open to entry-level Software Developer opportunities and collaborative learning environments.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Devarapalli, Andhra Pradesh</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <div class="contact-value-row">
+                <a href="tel:9032167818" class="contact-link">9032167818</a>
+                <button type="button" class="mini-copy copy-trigger" data-copy="9032167818">Copy</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <div class="contact-value-row">
+                <a href="mailto:sivaseshireddyjonnala@gmail.com"
+                  class="contact-link">sivaseshireddyjonnala@gmail.com</a>
+                <button type="button" class="mini-copy copy-trigger"
+                  data-copy="sivaseshireddyjonnala@gmail.com">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Flippable Card -->
+        <div class="flip-scene">
+          <div class="flip-card" id="declaration-card">
+            <div class="flip-face flip-front">
+              <div class="flip-header">
+                <span class="mono-badge">OFFICIAL DECLARATION</span>
+                <button type="button" class="flip-btn" data-flip-toggle>Flip 3D Card ↻</button>
+              </div>
+              <p class="declaration-text">
+                “I hereby declare that the information provided above is true and correct to the best of my knowledge.”
+              </p>
+              <div class="declaration-footer">
+                <div>
+                  <span class="stat-k">PLACE</span>
+                  <span class="stat-v">Devarapalli</span>
+                </div>
+                <div>
+                  <span class="stat-k">SIGNATURE</span>
+                  <span class="stat-v signature-text">Jonnala Siva Seshu Reddy</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div class="flip-header">
+                <span class="mono-badge">CANDIDATE SUMMARY</span>
+                <button type="button" class="flip-btn" data-flip-toggle>Flip Back ↻</button>
+              </div>
+              <div class="summary-back-grid">
+                <div>
+                  <span class="stat-k">NAME</span>
+                  <span class="stat-v">Jonnala Siva Seshu Reddy</span>
+                </div>
+                <div>
+                  <span class="stat-k">PROGRAM</span>
+                  <span class="stat-v">B.Tech — CSE (2028)</span>
+                </div>
+                <div>
+                  <span class="stat-k">INSTITUTE</span>
+                  <span class="stat-v">Dhanekula Institute of Engineering and Technology</span>
+                </div>
+                <div>
+                  <span class="stat-k">CORE LANGUAGES</span>
+                  <span class="stat-v">Python, Java</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Jonnala Siva Seshu Reddy · Interactive 3D Portfolio · Devarapalli, Andhra Pradesh</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js classic build (fallback engine in scene3d.js activates automatically if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="scene3d.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+
+</html>
